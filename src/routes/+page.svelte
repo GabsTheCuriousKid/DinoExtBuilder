@@ -422,8 +422,12 @@
     // code display & handling
     function beautifyGeneratedCode(code) {
         const beautified = beautify.js(code, {
-            indent_size: 4,
+            indent_size: 2,
             space_in_empty_paren: true,
+            max_preserve_newlines: 2,
+            end_with_newline: false,
+            brace_style: "collapse",
+            unescape_strings: false
         });
         return beautified;
     }
@@ -921,7 +925,9 @@
                         {/each}
                     </div>
                     <div class="codeDisplay" bind:this={codeDisplay} on:scroll={syncScroll}>
-                        {@html displayGeneratedCode(lastGeneratedCode)}
+                        {#await displayGeneratedCode(lastGeneratedCode) then html}
+                            {@html html}
+                        {/await}
                     </div>
                 </div>
             </div>
