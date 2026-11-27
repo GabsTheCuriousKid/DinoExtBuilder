@@ -1,7 +1,33 @@
 <xml>
+    <category name="Control" colour="#FFAB19">
+        <block type="control_repeat">
+            <value name="TIMES">
+                <shadow type="math_whole_number">
+                    <field name="NUM">10</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="control_if" />
+        <block type="control_if">
+            <mutation else="1" />
+        </block>
+        <block type="control_ifthenreturn">
+            <value name="X">
+                <shadow type="text">
+                    <field name="TEXT">foo</field>
+                </shadow>
+            </value>
+            <value name="Y">
+                <shadow type="text">
+                    <field name="TEXT">bar</field>
+                </shadow>
+            </value>
+        </block>
+    </category>
     <category name="Literals" colour="#59C08E">
         <block type="literals_true" />
         <block type="literals_false" />
+        <block type="literals_randomBoolean" />
         <block type="literals_number" />
         <block type="literals_direction" />
         <block type="literals_string" />
@@ -12,9 +38,15 @@
         <block type="variable_get" />
     </category>
     <category name="Blocks" colour="#FF6680">
-        <block type="blocks_create" />
+        <block type="blocks_create">
+            <value name="CONDITION">
+                <block type="literals_false" />
+            </value>
+        </block>
+        <block type="blocks_gap" />
         <block type="blocks_input" />
         <sep gap="48"></sep>
+        <block type="blocks_get" />
         <block type="blocks_return" />
         <!--<block type="blocks_createcap" />
         <block type="blocks_createobject">
@@ -27,5 +59,34 @@
         <sep gap="48"></sep>
         <block type="blocks_get" />
         <block type="blocks_return" />-->
+    </category>
+    <category name="Technical" colour="#666666">
+        <block type="debug_log">
+            <value name="LOG">
+                <shadow type="text">
+                    <field name="TEXT">a log</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="debug_warn">
+            <value name="LOG">
+                <shadow type="text">
+                    <field name="TEXT">a warning</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="debug_error">
+            <value name="LOG">
+                <shadow type="text">
+                    <field name="TEXT">an error</field>
+                </shadow>
+            </value>
+        </block>
+        <sep gap="48"></sep>
+        <block type="debug_rawblock" />
+        <block type="debug_raw" />
+        <sep gap="48"></sep>
+        <block type="debug_comment" />
+        <block type="debug_commentstack" />
     </category>
 </xml>

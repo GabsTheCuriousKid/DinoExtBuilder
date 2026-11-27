@@ -8,7 +8,7 @@ const categoryColor = '#FF6680';
 function register() {
     // create dem blocks!!!
     registerBlock(`${categoryPrefix}create`, {
-        message0: 'create block %1 id: %2 %3 text: %4 %5 type: %6 %7 inputs: %8 %9 function: %10 %11',
+        message0: 'create block %1 id: %2 %3 text: %4 %5 type: %6 %7 hide from palette?: %8 %9 inputs: %10 %11 function: %12 %13',
         args0: [
             {
                 "type": "input_dummy"
@@ -45,6 +45,14 @@ function register() {
                 "type": "input_dummy"
             },
             {
+                "type": "input_value",
+                "name": "CONDITION",
+                "check": "Boolean"
+            },
+            {
+                "type": "input_dummy"
+            },
+            {
                 "type": "input_dummy"
             },
             {
@@ -67,6 +75,7 @@ function register() {
         const ID = block.getFieldValue('ID')
         const TEXT = block.getFieldValue('TEXT')
         const TYPE = block.getFieldValue('TYPE')
+        const CONDITION = javascriptGenerator.valueToCode(block, 'CONDITION', javascriptGenerator.ORDER_ATOMIC);
         const INPUTS = javascriptGenerator.statementToCode(block, 'INPUTS');
         const FUNC = javascriptGenerator.statementToCode(block, 'FUNC');
         
@@ -74,6 +83,7 @@ function register() {
             opcode: \`${ID}\`,
             type: dinoBuilder.BlockType.${TYPE}
             text: \`${TEXT}\`,
+            hideFromPalette: ${CONDITION ?? false},
             arguments: { ${INPUTS} },
             returns: (block, javascriptGenerator) => { ${FUNC} }
         });`;
@@ -213,7 +223,7 @@ function register() {
 
     // create dem inputss!!!
     registerBlock(`${categoryPrefix}input`, {
-        message0: 'create input %1 id: %2 %3 type: %4',
+        message0: 'create input %1 id: %2 %3 type: %4 %5 accept reporters: %6 %7 check: %8',
         args0: [
             {
                 "type": "input_dummy"
@@ -233,8 +243,30 @@ function register() {
                 "options": [
                     [ "string", "STRING" ],
                     [ "number", "NUMBER" ],
+                    [ "color", "COLOR" ],
+                    [ "angle", "ANGLE" ],
                     [ "empty", "EMPTY" ],
                 ]
+            },
+            {
+                "type": "input_dummy"
+            },
+            {
+                "type": "field_dropdown",
+                "name": "ARCONDITION",
+                "options": [
+                    [ "false", "false" ],
+                    [ "true", "true" ],
+                ]
+            },
+            {
+                "type": "input_dummy"
+            },
+            {
+                "type": "field_input",
+                "name": "CHECK",
+                "text": "null",
+                "spellcheck": false
             }
         ],
         nextStatement: "BlockInput",
@@ -244,10 +276,13 @@ function register() {
     }, (block) => {
         const ID = block.getFieldValue('ID')
         const TYPE = block.getFieldValue('TYPE')
+        const ARCONDITION = block.getFieldValue('ARCONDITION')
+        const CHECK = block.getFieldValue('CHECK')
         
         const code = `"${ID}": {
-            type: dinoBuilder.ArgumentType.${TYPE}, ${TYPE === "EMPTY" ? `
-            check: null,`: ''}
+            type: dinoBuilder.ArgumentType.${TYPE}, ${ARCONDITION === "true" ? `
+            check: ${CHECK},`: ''}
+            "acceptReporters": ${ARCONDITION}
         },`;
         return `${code}\n`;
     })
@@ -291,21 +326,71 @@ function register() {
 
     // get input
     registerBlock(`${categoryPrefix}get`, {
-        message0: 'get %1',
+        message0: 'get %1 %2 arg. type: %3 %4 arg. accepts reporters?: %5',
         args0: [
             {
                 "type": "field_input",
                 "name": "NAME",
                 "text": "INPUTID",
                 "spellcheck": false
-            }
+            },
+            {
+                "type": "input_dummy"
+            },
+            {
+                "type": "field_dropdown",
+                "name": "TYPE",
+                "options": [
+                    [ "string", "STRING" ],
+                    [ "number", "NUMBER" ],
+                    [ "color", "COLOR" ],
+                    [ "angle", "ANGLE" ],
+                    [ "empty", "EMPTY" ],
+                ]
+            },
+            {
+                "type": "input_dummy"
+            },
+            {
+                "type": "field_dropdown",
+                "name": "ARCONDITION",
+                "options": [
+                    [ "false", "false" ],
+                    [ "true", "true" ],
+                ]
+            },
         ],
         output: null,
         inputsInline: true,
         colour: categoryColor
     }, (block) => {
         const NAME = block.getFieldValue('NAME')
-        return [`args["${NAME}"]`, javascriptGenerator.ORDER_ATOMIC];
+        const TYPE = block.getFieldValue('TYPE')
+        const ARCONDITION = block.getFieldValue('ARCONDITION')
+        function defineArg(arg) {
+            switch (arg) {
+                default:
+                case 'string':
+                    return ['TEXT'];
+                case 'number':
+                    return ['NUM'];
+                case 'color':
+                    return ['COLOR'];
+                case 'angle':
+                    return ['NUM'];
+            }
+        }
+        let code;
+        if (ARCONDITION == 'false') {
+            code = `block.getFieldValue(${NAME})`
+        }
+        if (ARCONDITION == 'true') {
+            code = `block.getInputTargetBlock(""${NAME}").getFieldValue(${defineArg(TYPE)[0]})`
+        }
+        if (ARCONDITION == 'true' && TYPE == 'empty') {
+            code = `javascriptGenerator.valueToCode(block, "${NAME}", javascriptGenerator.ORDER_ATOMIC)`
+        }
+        return [code, javascriptGenerator.ORDER_ATOMIC];
     })
 
     // get input
@@ -389,7 +474,7 @@ function register() {
     }, (block) => {
         const HEIGHT = block.getFieldValue('HEIGHT')
         const code = `blocks.push({
-            blockType: Scratch.BlockType.XML,
+            blockType: dinoBuilder.BlockType.XML,
             xml: \`<sep gap='${HEIGHT}'/>\`,
         });`;
         return `${code}\n`;

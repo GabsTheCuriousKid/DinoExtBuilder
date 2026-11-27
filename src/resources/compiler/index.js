@@ -16,7 +16,7 @@ class Compiler {
         const headerCode = [
             `/*`,
             `   This extension was made with DinoExtBuilder!`,
-            `   https://dinoextbuilder.vercel.app/`,
+            `   https://dino-ext-builder.vercel.app/`,
             `*/`,
             `(async function (dinoBuilder) {`,
             `const variables = {};`,
