@@ -329,11 +329,7 @@ function register() {
         updateShape_: function () {
             //remove all
             for (let i = 1; this.getInput(`ITEM${i}`); i++) {
-                this.removeInput(`ITEM${i}`)
-                delete(this.getVars[`ITEM${i}`])
-            }
-            for (let i = 1; this.getInput(`FUNC`); i++) {
-                this.removeInput(`ITEM${i}`)
+                this.removeInput(`ITEM${i}`, true)
                 delete(this.getVars[`ITEM${i}`])
             }
             this.getInput(`FUNC`).dispose()

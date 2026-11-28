@@ -8,7 +8,7 @@ const categoryColor = '#FF6680';
 function register() {
     // create dem blocks!!!
     registerBlock(`${categoryPrefix}create`, {
-        message0: 'create block %1 id: %2 %3 text: %4 %5 type: %6 %7 hide from palette?: %8 %9 inputs: %10 %11 function: %12',
+        message0: 'create block %1 id: %2 %3 text: %4 %5 type: %6 %7 hide from palette?: %8 %9 inputs: %10 %11 function: %12 %13',
         args0: [
             {
                 "type": "input_dummy"
@@ -48,6 +48,9 @@ function register() {
                 "type": "input_value",
                 "name": "CONDITION",
                 "check": "Boolean"
+            },
+            {
+                "type": "input_dummy"
             },
             {
                 "type": "input_dummy"
