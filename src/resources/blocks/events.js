@@ -6,55 +6,6 @@ import Blockly from 'blockly/core';
 const categoryPrefix = 'events_';
 const categoryColor = '#FFBF00';
 
-function loadEventsFuncFunctions(blocklyThis) {
-    blocklyThis.getVars = {};
-
-    blocklyThis.ensureParameterReporter = () => {
-        for (let i = 1; blocklyThis.getInput(`ITEM${i}`); i++) {
-            const itemInput = blocklyThis.getInput(`ITEM${i}`);
-            if (!itemInput.connection.targetBlock()) {
-                const reporter = blockly1This.workspace.newBlock(`${categoryPrefix}func_parameter`);
-                reporter.initSvg();
-                reporter.render();
-                reporter.setFieldValue(i, "INDEX");
-
-                itemInput.connection.connect(reporter.outputConnection);
-            }
-        }
-    }
-
-    setTimeout(() => {
-        blocklyThis.ensureParameterReporter();
-    }, 1);
-
-    blocklyThis._workspaceChangeEvent = async (event) => {
-        (async (blocklyThis) => {
-            for (let i = 1; this.getInput(`ITEM${i}`); i++) {
-                if (event.type === Blockly.Events.BLOCK_MOVE || event.type === Blockly.Events.BLOCK_DELETE) {
-                    while (blocklyThis.workspace && blocklyThis.rendered && !blocklyThis.isDisposed_ && (!blocklyThis.getInput(`ITEM${i}`) || !blocklyThis.getInput(`ITEM${i}`).connection)) {
-                        await new Promise(resolve => setTimeout(resolve, 10))
-                    }
-                    const keyInput = blocklyThis.getInput(`ITEM${i}`);
-                    if (!keyInput.connection.targetBlock()) {
-                        blocklyThis.ensureParameterReporter();
-                    }
-                }
-                if (event.type === Blockly.Events.BLOCK_MOVE && event.newParentId === blocklyThis.id && event.inputName === `ITEM${i}`) {
-                    while (blocklyThis.workspace && blocklyThis.rendered && !blocklyThis.isDisposed_ && (!blocklyThis.getInput(`ITEM${i}`) || !blocklyThis.getInput(`ITEM${i}`).connection)) {
-                        await new Promise(resolve => setTimeout(resolve, 10))
-                    }
-                    const connectedBlock = blocklyThis.getInput(`ITEM${i}`).connection.targetBlock();
-                    if (connectedBlock && connectedBlock.type !== `${categoryPrefix}func_parameter`) {
-                        connectedBlock.unplug();
-                    }
-                }
-            }
-        })(blocklyThis)
-    }
-
-    blocklyThis.workspace.addChangeListener(blocklyThis._workspaceChangeEvent);
-}
-
 function register() {
     // function
     Blockly.Blocks[`${categoryPrefix}func`] = {
@@ -71,8 +22,54 @@ function register() {
                 colour: categoryColor,
                 mutator: `${categoryPrefix}func_mutator`
             });
+            this.getVars = {};
 
-            loadEventsFuncFunctions(this);
+            this.ensureParameterReporter = () => {
+                for (let i = 1; this.getInput(`ITEM${i}`); i++) {
+                    const itemInput = this.getInput(`ITEM${i}`);
+                    if (!itemInput.connection.targetBlock()) {
+                        const reporter = this.workspace.newBlock(`${categoryPrefix}func_parameter`);
+                        reporter.initSvg();
+                        reporter.render();
+                        reporter.setFieldValue(i, "INDEX");
+
+                        itemInput.connection.connect(reporter.outputConnection);
+                    }
+                }
+            }
+
+            setTimeout(() => {
+                this.ensureParameterReporter();
+            }, 1);
+
+            this._workspaceChangeEvent = async (event) => {
+                (async (blocklyThis) => {
+                    for (let i = 1; this.getInput(`ITEM${i}`); i++) {
+                        if (event.type === Blockly.Events.BLOCK_MOVE || event.type === Blockly.Events.BLOCK_DELETE) {
+                            while (blocklyThis.workspace && blocklyThis.rendered && !blocklyThis.isDisposed_ && (!blocklyThis.getInput(`ITEM${i}`) || !blocklyThis.getInput(`ITEM${i}`).connection)) {
+                                await new Promise(resolve => setTimeout(resolve, 10))
+                            }
+                            const keyInput = blocklyThis.getInput(`ITEM${i}`);
+                            if (!keyInput.connection.targetBlock()) {
+                                blocklyThis.ensureParameterReporter();
+                            }
+                        }
+                        if (event.type === Blockly.Events.BLOCK_MOVE && event.newParentId === blocklyThis.id && event.inputName === `ITEM${i}`) {
+                            while (blocklyThis.workspace && blocklyThis.rendered && !blocklyThis.isDisposed_ && (!blocklyThis.getInput(`ITEM${i}`) || !blocklyThis.getInput(`ITEM${i}`).connection)) {
+                                await new Promise(resolve => setTimeout(resolve, 10))
+                            }
+                            const connectedBlock = blocklyThis.getInput(`ITEM${i}`).connection.targetBlock();
+                            if (connectedBlock && connectedBlock.type !== `${categoryPrefix}func_parameter`) {
+                                connectedBlock.unplug();
+                            }
+                        }
+                    }
+                })(this)
+            }
+
+            this.workspace.addChangeListener(this._workspaceChangeEvent);
+
+            this.updateShape_();
         },
         destroy: function (healStack) {
             if (this.isInFlyout || this.isInMutator || this.isInsertionMarker()) {
@@ -353,7 +350,6 @@ function register() {
             }
             this.appendDummyInput(`DUMMY`)
             this.appendStatementInput(`FUNC`)
-            loadEventsFuncFunctions(this)
         },
         reconnectChildBlocks_: function (
             valueConnections,
