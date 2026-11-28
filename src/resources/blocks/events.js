@@ -72,7 +72,7 @@ function register() {
                 mutator: `${categoryPrefix}func_mutator`
             });
 
-            loadEventsFuncFunctions();
+            loadEventsFuncFunctions(this);
         },
         destroy: function (healStack) {
             if (this.isInFlyout || this.isInMutator || this.isInsertionMarker()) {
@@ -353,7 +353,7 @@ function register() {
             }
             this.appendDummyInput(`DUMMY`)
             this.appendStatementInput(`FUNC`)
-            loadEventsFuncFunctions()
+            loadEventsFuncFunctions(this)
         },
         reconnectChildBlocks_: function (
             valueConnections,
