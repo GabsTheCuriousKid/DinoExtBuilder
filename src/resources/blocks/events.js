@@ -68,8 +68,6 @@ function register() {
             }
 
             this.workspace.addChangeListener(this._workspaceChangeEvent);
-
-            this.updateShape_();
         },
         destroy: function (healStack) {
             if (this.isInFlyout || this.isInMutator || this.isInsertionMarker()) {
@@ -328,6 +326,7 @@ function register() {
         },
 
         updateShape_: function () {
+            this.ensureParameterReporter();
             //remove all
             for (let i = 1; this.getInput(`ITEM${i}`); i++) {
                 this.removeInput(`ITEM${i}`, true)
