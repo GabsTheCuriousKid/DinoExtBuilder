@@ -1,4 +1,4 @@
-import { compileVars } from '../compiler/compilerVarSection';
+import { compileVars } from '../compiler/compileVarSection';
 import javascriptGenerator from '../javascriptGenerator';
 import registerBlock from '../register';
 import Blockly from 'blockly/core';
