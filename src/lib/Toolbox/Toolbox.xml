@@ -1,4 +1,17 @@
 <xml>
+    <category name="Literals" colour="#59C08E">
+        <block type="literals_true" />
+        <block type="literals_false" />
+        <block type="literals_randomBoolean" />
+        <block type="literals_number" />
+        <block type="literals_direction" />
+        <block type="literals_string" />
+        <block type="literals_color" />
+    </category>
+    <category name="Events" colour="#FFBF00">
+        <label text="Experimental Blocks"></label>
+        <block type="events_func">
+    </category>
     <category name="Control" colour="#FFAB19">
         <block type="control_repeat">
             <value name="TIMES">
@@ -7,6 +20,7 @@
                 </shadow>
             </value>
         </block>
+        <sep gap="48"></sep>
         <block type="control_if" />
         <block type="control_if">
             <mutation else="1" />
@@ -23,15 +37,19 @@
                 </shadow>
             </value>
         </block>
-    </category>
-    <category name="Literals" colour="#59C08E">
-        <block type="literals_true" />
-        <block type="literals_false" />
-        <block type="literals_randomBoolean" />
-        <block type="literals_number" />
-        <block type="literals_direction" />
-        <block type="literals_string" />
-        <block type="literals_color" />
+        <sep gap="48"></sep>
+        <block type="control_switch" />
+        <block type="control_case">
+            <value name="VALUE">
+                <shadow type="text">
+                    <field name="TEXT">foo</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="control_default" />
+        <block type="control_break" />
+        <sep gap="48"></sep>
+        <block type="control_return" />
     </category>
     <category name="Variables" colour="#FF8C1A">
         <block type="variable_set" />
