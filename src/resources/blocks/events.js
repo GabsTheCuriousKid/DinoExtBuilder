@@ -52,7 +52,7 @@ function loadEventsFuncFunctions(blocklyThis) {
         })(blocklyThis)
     }
 
-    this.workspace.addChangeListener(this._workspaceChangeEvent);
+    blocklyThis.workspace.addChangeListener(blocklyThis._workspaceChangeEvent);
 }
 
 function register() {
