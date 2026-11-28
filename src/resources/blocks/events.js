@@ -10,24 +10,13 @@ function register() {
     // function
     Blockly.Blocks[`${categoryPrefix}func`] = {
         init: function () {
+            this.appendDummyInput(`TEXT_INPUTS`)
+                .appendField(`function`)
+                .appendField(new Blockly.FieldTextInput(`id`),
+                    `ID`);
+            this.appendDummyInput(`DUMMY`);
+            this.appendStatementInput(`FUNC`);
             this.jsonInit({
-                message0: 'function %1 %2 %3',
-                args0: [
-                    {
-                        "type": "field_input",
-                        "name": "ID",
-                        "text": "id",
-                        "spellcheck": false
-                    },
-                    {
-                        "type": "input_dummy",
-                        "name": "DUMMY"
-                    },
-                    {
-                        "type": "input_statement",
-                        "name": "FUNC"
-                    }
-                ],
                 nextStatement: null,
                 inputsInline: true,
                 colour: categoryColor,
@@ -51,7 +40,7 @@ function register() {
 
             setTimeout(() => {
                 this.ensureParameterReporter();
-            }, 5);
+            }, 1);
 
             this._workspaceChangeEvent = async (event) => {
                 (async (blocklyThis) => {
@@ -332,14 +321,21 @@ function register() {
                 this.removeInput(`ITEM${i}`, true)
                 delete(this.getVars[`ITEM${i}`])
             }
-            if (this.getInput(`FUNC`) && this.getInput(`FUNC`).connection.targetBlock && this.getInput(`FUNC`).connection.targetBlock.dispose) this.getInput(`FUNC`).connection.targetBlock.dispose();
+            const idValue = this.getField('ID')
+            this.removeInput(`TEXT_INPUTS`)
+            if (this.getInput(`FUNC`) && this.getInput(`FUNC`).connection && this.getInput(`FUNC`).connection.isConnected()) this.getInput(`FUNC`).connection.disconnect();
             this.removeInput(`DUMMY`)
             this.removeInput(`FUNC`)
 
             //rebuild
+            this.appendDummyInput(`TEXT_INPUTS`)
+                .appendField(`function`)
+                .appendField(new Blockly.FieldTextInput(idValue),
+                    `ID`)
             for (let i = 1; i <= this.itemCount_; i++) {
                 this.appendValueInput(`ITEM${i}`)
                 this.getVars[`ITEM${i}`] = compileVars.new()
+                this.ensureParameterReporter()
             }
             this.appendDummyInput(`DUMMY`)
             this.appendStatementInput(`FUNC`)
