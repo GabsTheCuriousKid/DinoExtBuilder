@@ -11,7 +11,7 @@ function register() {
     Blockly.Blocks[`${categoryPrefix}func`] = {
         init: function () {
             this.jsonInit({
-                message0: 'function %1',
+                message0: 'function %1 %2 %3',
                 args0: [
                     {
                         "type": "field_input",
