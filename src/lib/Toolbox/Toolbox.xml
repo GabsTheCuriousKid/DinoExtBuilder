@@ -10,7 +10,7 @@
     </category>
     <category name="Events" colour="#FFBF00">
         <label text="Experimental Blocks"></label>
-        <block type="events_func">
+        <!--<block type="events_func">-->
     </category>
     <category name="Control" colour="#FFAB19">
         <block type="control_repeat">
