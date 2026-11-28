@@ -332,7 +332,7 @@ function register() {
                 this.removeInput(`ITEM${i}`, true)
                 delete(this.getVars[`ITEM${i}`])
             }
-            this.getInput(`FUNC`).dispose()
+            if (this.getInput(`FUNC`) && this.getInput(`FUNC`).connection.targetBlock) this.getInput(`FUNC`).connection.targetBlock.dispose();
             this.removeInput(`DUMMY`)
             this.removeInput(`FUNC`)
 
