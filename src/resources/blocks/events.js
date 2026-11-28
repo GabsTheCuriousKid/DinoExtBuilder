@@ -38,8 +38,8 @@ function register() {
                 }
             }
 
-            setTimeout(() => {
-                this.ensureParameterReporter();
+            setTimeout(async () => {
+                await this.ensureParameterReporter();
             }, 1);
 
             this._workspaceChangeEvent = async (event) => {
@@ -137,7 +137,7 @@ function register() {
         }
 
         const INDEX = block.getFieldValue('INDEX');
-        const keyVar = (parent && parent.getVars[`ITEM${Number(INDEX) - 1}`]) || `ITEM${Number(INDEX) - 1}`;
+        const keyVar = (parent && parent.getVars[`ITEM${Number(INDEX)}`]) || `ITEM${Number(INDEX)}`;
 
         return [keyVar, javascriptGenerator.ORDER_ATOMIC];
     });
