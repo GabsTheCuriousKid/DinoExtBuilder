@@ -69,7 +69,10 @@ function register() {
 
             this.workspace.addChangeListener(this._workspaceChangeEvent);
         },
-        dispose: function (healStack) {
+        destroy: function (healStack) {
+            if (this.isInFlyout || this.isInMutator || this.isInsertionMarker()) {
+                return;
+            }
             if (this._workspaceChangeEvent) {
                 this.workspace.removeChangeListener(this._workspaceChangeEvent);
                 this._workspaceChangeEvent = null;
@@ -104,6 +107,13 @@ function register() {
         const ID = block.getFieldValue('ID')
         const FUNC = javascriptGenerator.statementToCode(block, 'FUNC');
         let parameters = ``;
+        for (let i = 1; block.getInput(`ITEM${i}`); i++) {
+            if (i === 1) {
+                parameters += block.getVars[`ITEM${i}`]
+            } else {
+                parameters += `, ` + block.getVars[`ITEM${i}`]
+            }
+        }
         
         const code = `async function ${ID}(${parameters}) { ${FUNC} }`;
         return `${code}\n`;
@@ -124,7 +134,7 @@ function register() {
             parent = parent.getSurroundParent();
         }
 
-        const INDEX = block.getFieldValue(INDEX);
+        const INDEX = block.getFieldValue('INDEX');
         const keyVar = (parent && parent.getVars[`ITEM${Number(INDEX) - 1}`]) || `ITEM${Number(INDEX) - 1}`;
 
         return [keyVar, javascriptGenerator.ORDER_ATOMIC];
@@ -321,7 +331,7 @@ function register() {
                 this.removeInput(`ITEM${i}`, true)
                 delete(this.getVars[`ITEM${i}`])
             }
-            const idValue = this.getField('ID')
+            const idValue = this.getFieldValue('ID')
             this.removeInput(`TEXT_INPUTS`)
             if (this.getInput(`FUNC`) && this.getInput(`FUNC`).connection && this.getInput(`FUNC`).connection.isConnected()) this.getInput(`FUNC`).connection.disconnect();
             this.removeInput(`DUMMY`)
@@ -335,7 +345,6 @@ function register() {
             for (let i = 1; i <= this.itemCount_; i++) {
                 this.appendValueInput(`ITEM${i}`)
                 this.getVars[`ITEM${i}`] = compileVars.new()
-                this.ensureParameterReporter()
             }
             this.appendDummyInput(`DUMMY`)
             this.appendStatementInput(`FUNC`)
